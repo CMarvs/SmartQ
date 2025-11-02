@@ -1,0 +1,431 @@
+/* =========================================================
+   FONT + BASE STYLES
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #f5f7fb;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   NAVBAR / HEADER
+========================================================= */
+header {
+  background: #003366;
+  box-shadow: 0 2px 4px rgba(0, 51, 102, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.HomeNavbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5rem;
+}
+
+.HomeLogo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.HomeLogo:hover {
+  color: #66b2ff;
+}
+
+.HomeNavMenu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.HomeNavMenu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.HomeNavMenu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #66b2ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.HomeNavMenu a:hover {
+  color: #66b2ff;
+}
+
+.HomeNavMenu a:hover::after,
+.HomeNavMenu a.active::after {
+  transform: scaleX(1);
+}
+/* ======= Intro Section ======= */
+.HomeIntroSection {
+  background: #f5f7fb;
+  padding: 100px 20px;
+  max-height: 100vh;
+}
+
+.HomeIntroSection .HomeContainer {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.HomeIntroSection .HomeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.HomeIntroSection .HomeTextContent {
+  flex: 1 1 50%;
+  text-align: left;
+}
+
+.HomeIntroSection .HomeTextContent h2 {
+  color: #003366;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.HomeIntroSection .HomeTextContent p {
+  color: #000000;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.HomeIntroSection .HomeImageContent {
+  flex: 1 1 50%;
+  text-align: right;
+}
+
+.HomeIntroSection .HomeImageContent img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+}
+
+/* ======= How It Works Section ======= */
+.HomeHowItWorksSection {
+  background: #E6EEF8;
+  padding: 100px 20px;
+  max-height: 100vh;
+}
+
+.HomeHowItWorksSection .HomeContainer {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.HomeHowItWorksSection .HomeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.HomeHowItWorksSection .HomeImageContent {
+  flex: 1 1 50%;
+  text-align: left;
+}
+
+.HomeHowItWorksSection .HomeTextContent {
+  flex: 1 1 50%;
+  text-align: left;
+}
+
+.HomeHowItWorksSection .HomeTextContent h3 {
+  color: #003366;
+  font-size: 1.9rem;
+  margin-bottom: 15px;
+}
+
+.HomeHowItWorksSection .HomeTextContent ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  color: #000000;
+  line-height: 1.8;
+}
+
+.HomeHowItWorksSection .HomeImageContent img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+/* ======= Features Section ======= */
+.HomeFeaturesSection {
+  background-color: #f5f7fb;
+  text-align: center;
+  padding: 100px 20px;
+  max-height: 100vh;
+}
+
+.HomeFeaturesSection .HomeContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.HomeFeaturesSection h2 {
+  color: #003366;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.HomeFeaturesSection p {
+  color: #000000;
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+}
+
+.HomeFeaturesSection ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px 40px;
+  list-style: none;
+  justify-items: center;
+  padding: 0;
+  margin: 0 auto 60px;
+  max-width: 1000px;
+}
+
+.HomeFeaturesSection ul li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #E6EEF8;
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  box-shadow: 0 2px 6px rgba(0, 51, 102, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.HomeFeaturesSection ul li:hover {
+  transform: translateY(-5px);
+  background-color: #e6f0ff;
+}
+
+.HomeFeaturesSection ul li img {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 768px) {
+  .HomeFeaturesSection ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   SECTION — HOW IT WORKS (Animated Card Slider)
+========================================================= */
+.HomeHowItWorksSlider {
+  background-color: #E6EEF8;
+  text-align: center;
+  min-height: 650px;
+  padding: 80px 20px 120px; /* space for controls */
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.HomeHowItWorksSlider h3 {
+  color: #003366;
+  font-size: 2rem;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+/* === Slider Container === */
+.HomeSteps {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  height: 450px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+/* === Individual Cards === */
+.step {
+  position: absolute;
+  width: 400px;
+  height: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transform: scale(0.8);
+  opacity: 0;
+  transition: all 1s ease;
+  border: 1px solid #000000;
+  text-align: center;
+}
+
+.step img {
+  width: 100%;
+  height: 70%;
+  object-fit: contain;
+  margin-top: 10px;
+}
+
+.step p {
+  color: #1a1a1a;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.step strong {
+  color: #003366;
+  display: block;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+/* === Animation States === */
+.step.active {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  z-index: 3;
+}
+
+.step.prev {
+  opacity: 0.5;
+  transform: scale(0.85) translateX(-250px) rotateY(15deg);
+  z-index: 2;
+}
+
+.step.next {
+  opacity: 0.5;
+  transform: scale(0.85) translateX(250px) rotateY(-15deg);
+  z-index: 2;
+}
+
+/* === Controls BELOW the container === */
+.HomeControls {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.HomeControls button {
+  background: #003366;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.Homecontrols button:active {
+  transform: scale(0.97);
+}
+.HomeControls button:hover {
+  background: #0055cc;
+  transform: translateY(-2px);
+}
+
+/* === Responsive Fixes === */
+@media (max-width: 768px) {
+  .HomeSteps {
+    height: 380px;
+  }
+
+  .step {
+    width: 90%;
+    height: 360px;
+  }
+
+  .HomeControls {
+    bottom: 30px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .HomeControls button {
+    width: 80%;
+    max-width: 280px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+/* ======= Responsive Adjustments ======= */
+@media (max-width: 768px) {
+  .HomeIntroSection .HomeRow,
+  .HomeHowItWorksSection .HomeRow {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .HomeIntroSection .HomeTextContent,
+  .HomeHowItWorksSection .HomeTextContent {
+    text-align: center;
+  }
+
+  .HomeIntroSection .HomeImageContent,
+  .HomeHowItWorksSection .HomeImageContent {
+    text-align: center;
+  }
+}
+body.dark {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark a {
+  color: #80bfff;
+}
+
+body.dark .HomeNavbar {
+  background-color: #1e1e1e;
+}
+
+body.dark input, 
+body.dark button {
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #444;
+}

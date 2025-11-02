@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin2/Homepage.css') }}">
+</head>
+<body>
+
+
+  <header>
+    <nav class="HomeNavbar">
+      <a href="{{ url_for('homepage') }}" class="HomeLogo"><strong>SmartQ</strong></a>
+      <ul class="HomeNavMenu">
+        <li><a href="{{ url_for('homepage') }}" class="active">Home</a></li>
+        <li><a href="{{ url_for('createq') }}">Create Queue</a></li>
+        <li><a href="{{ url_for('scantracking') }}">Scan Tracker</a></li>
+        <li><a href="{{ url_for('admin_settings') }}">Profile</a></li>
+        <li><a href="{{ url_for('logout') }}" id="logout">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<div id="home">
+  <!-- Section 1 -->
+  <section class="HomeIntroSection">
+    <div class="HomeContainer">
+      <div class="HomeRow">
+        <!-- Left side: Text -->
+        <div class="HomeTextContent">
+          <h2>Virtual Queue System to make it efficient than traditional Queue Method</h2>
+          <p>
+            SmartQ makes it easy for them and staff to access services efficiently,
+            ensuring smooth management.
+          </p>
+        </div>
+
+        <!-- Right side: Image -->
+        <div class="HomeImageContent">
+          <img src="{{ url_for('static', filename='images/qr.png') }}" alt="queue waiting system" class="HomeImage">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Section 2 -->
+<section class="HomeHowItWorksSection">
+  <div class="HomeContainer">
+    <div class="HomeRow">
+      <!-- Left side: Image -->
+      <div class="HomeImageContent">
+        <img src="{{ url_for('static', filename='images/Automation.png') }}" alt="Automation" class="HomeImage">
+      </div>
+
+      <!-- Right side: Text -->
+      <div class="HomeTextContent">
+        <h3>How SmartQ Works?</h3>
+        <ul>
+          <li>Users simply scan a QR code on their mobile devices to join the queue.</li>
+          <li>A webpage will open displaying the required fields (Name, Mobile Number) for the student to fill out and submit.</li>
+          <li>After submission, they can view their queue number, track how many are ahead, and monitor the queue in real time.</li>
+          <li>They will receive a reminder notification once they are next in line to be served.</li>
+          <li>Service is delivered safely and comfortably.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section class="HomeFeaturesSection">
+  <div class="HomeContainer">
+    <h2>How will SmartQ benefit the students and staff members?</h2>
+    <p><strong>Features Highlights</strong></p>
+
+    <ul>
+      <li><img src="{{ url_for('static', filename='images/better.svg') }}" alt="better"> Better administration</li>
+      <li><img src="{{ url_for('static', filename='images/time.svg') }}" alt="time"> Reduce waiting time</li>
+      <li><img src="{{ url_for('static', filename='images/instruction.svg') }}" alt="instruction"> Clear instructions</li>
+      <li><img src="{{ url_for('static', filename='images/social.svg') }}" alt="social"> Easy and possible with a handheld device</li>
+      <li><img src="{{ url_for('static', filename='images/customer-feedback.svg') }}" alt="feedback"> Improve staff productivity & Performance</li>
+      <li><img src="{{ url_for('static', filename='images/maintain.svg') }}" alt="maintain"> Improves Brand Perception</li>
+    </ul>
+  </div>
+</section>
+
+<section class="HomeHowItWorksSlider">
+  <div class="HomeContainer">
+    <h3>How It Works</h3>
+
+    <div class="HomeSteps" id="carousel">
+      <div class="step active">
+        <img src="{{ url_for('static', filename='images/step-1.png') }}" alt="Step 1">
+        <p><strong>STEP 1</strong></p>
+        <p>Scan the QR code.</p>
+      </div>
+      <div class="step">
+        <img src="{{ url_for('static', filename='images/step2.png') }}" alt="Step 2">
+        <p><strong>STEP 2</strong></p>
+        <p>Fill out the registration form.</p>
+      </div>
+      <div class="step">
+        <img src="{{ url_for('static', filename='images/step3.png') }}" alt="Step 3">
+        <p><strong>STEP 3</strong></p>
+        <p>Wait for a notification when your turn is near.</p>
+      </div>
+      <div class="step">
+        <img src="{{ url_for('static', filename='images/step4.png') }}" alt="Step 4">
+        <p><strong>STEP 4</strong></p>
+        <p>Proceed to the counter when notified.</p>
+      </div>
+    </div>
+
+    <!-- Controls BELOW the slider -->
+    <div class="HomeControls">
+      <button id="prevBtn">❮ Prev</button>
+      <button id="nextBtn">Next ❯</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const steps = document.querySelectorAll('.step');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  let current = 0;
+
+  function updateSteps() {
+    steps.forEach((step, i) => {
+      step.classList.remove('active', 'prev', 'next');
+    });
+
+    const prevIndex = (current - 1 + steps.length) % steps.length;
+    const nextIndex = (current + 1) % steps.length;
+
+    steps[current].classList.add('active');
+    steps[prevIndex].classList.add('prev');
+    steps[nextIndex].classList.add('next');
+  }
+
+  nextBtn.addEventListener('click', () => {
+    current = (current + 1) % steps.length;
+    updateSteps();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    current = (current - 1 + steps.length) % steps.length;
+    updateSteps();
+  });
+
+  setInterval(() => {
+    current = (current + 1) % steps.length;
+    updateSteps();
+  }, 10000);
+
+  updateSteps();
+</script>
+
+</body>
+</html>

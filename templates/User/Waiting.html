@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Document Claims</title>
+  <link rel="stylesheet" href="../static/Waiting.css">
+</head>
+<body>
+
+  <!-- ======= HEADER / NAVBAR ======= -->
+  <header>
+    <nav class="navbar">
+      <a href="User.html" class="logo"><strong>SmartQ</strong></a>
+
+      <!-- Hamburger Menu -->
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <ul class="navmenu" id="navmenu">
+        <li><a href="User.html#paper-section" class="fill-up-link">Fill up Form</a></li>
+        <li class="dropdown">
+          <button id="toggleHistoryBtn">Transaction History</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= DOCUMENT PROCESS SECTION ======= -->
+  <section class="document-process-section">
+    <div id="historyContainer">
+      <ul>
+        <li>2025-10-20 - Transcript of Records</li>
+        <li>2025-10-21 - Certificate of Enrollment</li>
+        <li>2025-10-22 - Student Clearance</li>
+        <li>2025-10-23 - Transcript of Records</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======= WAITING QUEUE CARD ======= -->
+  <section class="queue-card waiting">
+    <p>🎉 Queue Confirmed!</p>
+    <p>You’re all set. Kindly go to the claiming area on October 30, 2025 (Monday) from 8:00 AM – 11:30 AM.🙌</p>
+  </section>
+
+  <!-- ======= JAVASCRIPT ======= -->
+<script>
+  // === HAMBURGER MENU TOGGLE ===
+  const menuToggle = document.getElementById("menu-toggle");
+  const navMenu = document.getElementById("navmenu");
+
+  menuToggle.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent this click from closing the history
+    menuToggle.classList.toggle("active");
+    navMenu.classList.toggle("active");
+  });
+
+  // === TRANSACTION HISTORY TOGGLE ===
+  const toggleBtn = document.getElementById("toggleHistoryBtn");
+  const historyContainer = document.getElementById("historyContainer");
+
+  toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent closing when clicking the button
+    const isVisible = historyContainer.style.display === "block";
+    historyContainer.style.display = isVisible ? "none" : "block";
+  });
+
+  // === CLOSE HISTORY WHEN CLICKING OUTSIDE ===
+  document.addEventListener("click", (event) => {
+    const isClickInsideHistory =
+      historyContainer.contains(event.target) ||
+      toggleBtn.contains(event.target);
+
+    const isClickOnMenu =
+      navMenu.contains(event.target) || menuToggle.contains(event.target);
+
+    // Close only if clicking outside both
+    if (!isClickInsideHistory && !isClickOnMenu) {
+      historyContainer.style.display = "none";
+    }
+  });
+</script>
+<footer><h4>rqwerewqrwerewrqwerew
+  rqwerewqrwerewrqwerewrqwerewqrwerewrqwerewrqwerewqrwerewrqwerewrqwerewqrwerewrqwerew
+
+  rqwerewqrwerewrqwerewrqwerewqrwerewrqwerewrqwerewqrwerewrqwerew
+</h4></footer>
+</body>
+</html>
+
+
+

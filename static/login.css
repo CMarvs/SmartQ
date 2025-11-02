@@ -1,0 +1,249 @@
+/* =============================
+   IMPORT FONT
+============================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+/* =============================
+   GLOBAL RESET
+============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #E6EEF8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* =============================
+   MAIN CONTAINER
+============================= */
+.container {
+  background: #fff;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: row;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  margin: 40px auto;
+}
+
+/* =============================
+   LEFT PANEL (LOGO / IMAGE)
+============================= */
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+  
+}
+
+.left a {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  color: #fff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.left a:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.left img {
+  width: 140px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.left h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #f9fafb;
+}
+
+/* =============================
+   RIGHT PANEL (FORM)
+============================= */
+.right {
+  flex: 1;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.right h1 {
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+  color: #3348A2;
+  text-align: center;
+}
+
+/* =============================
+   FORM INPUTS
+============================= */
+label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #BDBDBD;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #3348A2;
+  box-shadow: 0 0 6px rgba(51,72,162,0.3);
+}
+
+/* =============================
+   INPUT GROUP (PASSWORD ICON)
+============================= */
+.input-group {
+  position: relative;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: #777;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.input-group i:hover {
+  color: #3348A2;
+}
+
+/* =============================
+   CHECKBOX AREA
+============================= */
+.checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 8px;
+}
+
+.checkbox label {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* =============================
+   BUTTONS
+============================= */
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3348A2;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+button:hover {
+  background: #1d3a91;
+  transform: translateY(-1px);
+}
+
+/* =============================
+   FOOTER TEXT
+============================= */
+.footer-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.footer-text a {
+  color: #3348A2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+}
+
+/* =============================
+   RESPONSIVE DESIGN
+============================= */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .left {
+    height: 200px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .left a {
+    top: 15px;
+    left: 15px;
+  }
+
+  .right {
+    padding: 30px 20px;
+  }
+
+  button {
+    font-size: 15px;
+  }
+}
+.flash-messages p {
+    background-color: #f8d7da; /* red-ish for errors */
+    color: #000000;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.flash-messages p.success {
+    background-color: #d4edda; /* green-ish for success */
+    color: #155724;
+}

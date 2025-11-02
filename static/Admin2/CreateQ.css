@@ -1,0 +1,317 @@
+/* =========================================================
+   FONT + BASE STYLES
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: #f5f7fb;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   NAVBAR / HEADER
+========================================================= */
+header {
+  background: #003366;
+  box-shadow: 0 2px 4px rgba(0, 51, 102, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.HomeNavbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5rem;
+}
+
+.HomeLogo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.HomeLogo:hover {
+  color: #66b2ff;
+}
+
+.HomeNavMenu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.HomeNavMenu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.HomeNavMenu a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #66b2ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.HomeNavMenu a:hover {
+  color: #66b2ff;
+}
+
+.HomeNavMenu a:hover::after,
+.HomeNavMenu a.active::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   MAIN CONTENT (FORM ON TOP, QR BELOW)
+========================================================= */
+.HomeMainContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.HomeMainContent h2 {
+  font-size: 1.8rem;
+  margin-bottom: 40px;
+  color: #003366;
+  text-align: center;
+}
+
+/* ✅ Stacked layout: form first, QR section below */
+.HomeTwoContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================================
+   TOP: FORM CONTAINER
+========================================================= */
+.HomeRightContainer {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 51, 102, 0.1);
+  width: 60%;
+  min-width: 380px;
+  text-align: left;
+}
+
+.HomeRightContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.HomeRightContainer label {
+  font-weight: 600;
+  color: #000000;
+}
+
+.HomeRightContainer input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.HomeRightContainer input:focus {
+  border-color: #66B2FF;
+}
+
+.HomeRightContainer button {
+  background-color: #003366;
+  color: #ffffff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.HomeRightContainer button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   BELOW: QR DISPLAY CONTAINER
+========================================================= */
+.HomeLeftContainer {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 51, 102, 0.1);
+  width: 80%;
+  min-width: 480px;
+}
+
+.HomeLeftContainer h3 {
+  color: #003366;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.qr-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center; /* Centers all QR boxes horizontally */
+  align-items: center;      /* Centers them vertically if needed */
+  margin-top: 40px;         /* Adds space below the form */
+  text-align: center;
+}
+
+.qr-box {
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: 0 4px 8px rgba(0, 51, 102, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  width: 240px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 auto;           /* Ensures each box stays centered */
+}
+
+.qr-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 51, 102, 0.2);
+}
+
+
+.qr-box h4 {
+  color: #003366;
+  margin-bottom: 6px;
+}
+
+.qr-box p {
+  font-size: 1rem;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.qr-box small {
+  color: #888;
+}
+
+.qr-box img {
+  display: block;
+  margin: 0 auto 10px auto; /* centers horizontally and adds small spacing below */
+  width: 180px;             /* optional: make all QR codes uniform size */
+  height: 180px;            /* optional: consistent square shape */
+  object-fit: contain;      /* keeps proportions if resized */
+}
+
+
+.qr-box button {
+  margin: 5px 3px;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.qr-box button:hover {
+  transform: translateY(-2px);
+}
+
+.qr-box button:nth-child(5) {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.qr-box button:nth-child(5):hover {
+  background-color: #0056b3;
+}
+
+.qr-box button:nth-child(6) {
+  background-color: #ff0000;
+  color: #000;
+}
+
+.qr-box button:nth-child(6):hover {
+  background-color: #3399FF;
+}
+
+.qr-box button:nth-child(7) {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.qr-box button:nth-child(7):hover {
+  background-color: #b32a37;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+@media (max-width: 1024px) {
+  .HomeRightContainer,
+  .HomeLeftContainer {
+    width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  .qr-box {
+    width: 100%;
+  }
+
+  .HomeRightContainer {
+    padding: 25px;
+  }
+}
+body.dark {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark a {
+  color: #80bfff;
+}
+
+body.dark .HomeNavbar {
+  background-color: #1e1e1e;
+}
+
+body.dark input, 
+body.dark button {
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #444;
+}
